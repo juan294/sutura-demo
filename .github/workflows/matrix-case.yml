@@ -92,9 +92,9 @@ jobs:
             (cd .sutura-action && node scripts/test-candidate-install.mjs "$ACTION_SHA") > "$RUNNER_TEMP/package-evidence.json"
             cli="$GITHUB_WORKSPACE/.sutura-action/packages/cli/dist/bin.js"
           else
-            node .sutura-action/scripts/test-public-install.mjs > "$RUNNER_TEMP/package-evidence.json"
+            node .sutura-action/scripts/test-public-install.mjs --release 0.5.2 > "$RUNNER_TEMP/package-evidence.json"
             mkdir -p "$RUNNER_TEMP/public-cli"
-            npm install --prefix "$RUNNER_TEMP/public-cli" --ignore-scripts sutura@0.2.0
+            npm install --prefix "$RUNNER_TEMP/public-cli" --ignore-scripts sutura@0.5.2
             cli="$RUNNER_TEMP/public-cli/node_modules/.bin/sutura"
           fi
           chmod +x "$cli"
