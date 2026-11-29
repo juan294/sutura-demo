@@ -6,7 +6,7 @@ Five small CI failures for evaluating Sutura’s repair decisions.
 
 [Sutura](https://github.com/juan294/sutura) checks whether a proposed fix really solves a failed CI run. The cases cover code repair, flaky tests, a misleading green run, and an upstream dependency incident.
 
-<a href="https://chapa.thecreativetoken.com/u/juan294"><img src="https://chapa.thecreativetoken.com/u/juan294/badge.svg" alt="Juan González’s Chapa impact badge" width="360" /></a>
+<a href="https://chapa.thecreativetoken.com/u/juan294"><img src="https://chapa.thecreativetoken.com/u/juan294/badge.svg" alt="Juan González’s Chapa impact badge" width="100%" /></a>
 
 ## Get started
 
