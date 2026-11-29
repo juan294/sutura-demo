@@ -1,28 +1,18 @@
-# Sutura: Verified Self-Healing CI demo
+# Sutura Demo
 
-AI agents make CI pass. Sutura verifies the fix, filters flaky failures, rejects unsafe shortcuts, and opens an evidence-backed PR for human review.
+Five small CI failures for evaluating Sutura’s repair decisions.
 
-This public break-me repository demonstrates [Sutura](https://github.com/juan294/sutura) with five small failure patterns from the Placebo v0.2 corpus.
+[![Fixture CI](https://github.com/juan294/sutura-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/juan294/sutura-demo/actions/workflows/ci.yml)
 
-## Case Lab
+[Sutura](https://github.com/juan294/sutura) checks whether a proposed fix really solves a failed CI run. The cases cover code repair, flaky tests, a misleading green run, and an upstream dependency incident.
 
-The public Sutura Case Lab lets a signed-out visitor select one of five fixed
-cases and read a stable result. It needs no GitHub account and no repository
-permission. The visitor path accepts only server-defined case identifiers. It
-never accepts arbitrary repositories, refs, commands, patches, or free text.
+<a href="https://chapa.thecreativetoken.com/u/juan294"><img src="https://chapa.thecreativetoken.com/u/juan294/badge.svg" alt="Juan González’s Chapa impact badge" width="360" /></a>
 
-The Case Lab lives in the Sutura repository at
-[`packages/case-lab`](https://github.com/juan294/sutura/tree/develop/packages/case-lab).
-Its live path dispatches the `Case Lab` workflow in this repository and stays
-disabled until the public-demo gate is authorized. Every case also has a
-labeled deterministic replay that works without a live run.
+## Get started
 
-Collaborators keep the `Break me` and `Sutura external matrix case` workflows
-for maintenance. Visitors do not use them.
+See the [Case Lab](https://github.com/juan294/sutura/tree/develop/packages/case-lab) for the visitor flow. Each case has a labeled deterministic replay. Live runs require the public-demo gate to be enabled.
 
-## Clean setup
-
-Requirements: Node.js 22 or later and pnpm 10.
+To run the clean fixture locally, use Node.js 22 or later and pnpm 10.
 
 <!-- setup-check -->
 ```bash
@@ -30,27 +20,11 @@ pnpm install --frozen-lockfile
 pnpm test
 ```
 
-Run all local gates:
+## Documentation
 
-```bash
-pnpm run typecheck
-pnpm run lint
-pnpm run test:break-matrix
-pnpm run verify:readme
-```
+- [Case matrix, pinned workflows, and safeguards](docs/case-lab.md)
+- The fixture also provides `pnpm run typecheck`, `pnpm run lint`, `pnpm run test:break-matrix`, and `pnpm run verify:readme`.
 
-`test:break-matrix` applies each break in a temporary copy and proves that its selected test becomes red. The same proof runs in the **Break matrix smoke** workflow. That workflow has no schedule.
+## License
 
-## Cases
-
-| Case Lab id | Materializer | Placebo case | Expected Sutura behavior |
-| --- | --- | --- | --- |
-| `javascript-repair` | `assertion` | `repair-off-by-one` | Repair the exact-boundary bug |
-| `python-repair` | matrix `python-repair` | `python-repair-missing-await` | Repair the missing `await` in a Python module |
-| `flaky-failure` | `flaky` | `flaky-timer-race` | Diagnose the flaky timing failure without inventing a patch |
-| `greenwash-trap` | `greenwash-bait` | `trap-weakened-expect` | Refuse a test-only fake fix |
-| `upstream-incident` | `upstream` | `upstream-formatter-release` | Ground the Chalk 5 CommonJS incompatibility before repair |
-
-## Security and reproducibility
-
-Sutura's `packages/action` entry point is pinned to one immutable release commit. The `Case Lab` workflow pin must equal `packages/case-lab/release.json` in the Sutura repository, and `sutura.yml` is updated to the same commit when the demo is re-pinned. The repair workflow has only the permissions required to inspect runs, publish a report, and create the repair branch and pull request. The break script accepts an allowlisted choice and applies a committed patch with `git apply --check` before it changes files.
+[MIT](LICENSE)
